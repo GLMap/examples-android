@@ -402,7 +402,9 @@ internal class DemoTour(
         Motion.mixAngle(a.angle, b.angle, t)
     )
 
-    private fun name(obj: GLMapVectorObject) = obj.localizedName(renderer.localeSettings)?.use { it.asString() }.orEmpty()
+    private fun name(obj: GLMapVectorObject) = obj.localizedName(renderer.localeSettings)?.use {
+        it.asString()
+    }.orEmpty()
     private fun distance(a: MapPoint, b: MapPoint) = MapGeoPoint(a).distanceToPoint(b)
     private fun fail(message: String) {
         overlay.showError(message)
