@@ -129,7 +129,7 @@ class DownloadMapsActivity :
     }
 
     private fun reloadMaps() {
-        allMaps = (mapGroup?.maps ?: GLMapManager.GetMaps())
+        allMaps = (mapGroup?.subMaps ?: GLMapManager.GetCachedMapList())
             .sortedBy { it.getLocalizedName(locale) }
             .toTypedArray()
         showMaps()
@@ -160,7 +160,7 @@ class DownloadMapsActivity :
 
     private fun isOnDevice(map: GLMapInfo): Boolean =
         map.dataSetsWithState(GLMapInfo.State.NOT_DOWNLOADED) != GLMapInfo.DataSetMask.ALL ||
-            map.maps?.any(::isOnDevice) == true
+            map.subMaps?.any(::isOnDevice) == true
 
     private fun openOrToggleMap(map: GLMapInfo) {
         if (map.isCollection) {

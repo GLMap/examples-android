@@ -37,7 +37,7 @@ allprojects {
     ext.targetSDK = sdk_version
     ext.minSDK = min_sdk_version
     ext.buildToolsVersion = '37.0.0'
-    ext.ndkVersion = '29.0.14206865'
+    ext.ndkVersion = '30.0.16248370'
     ext.cmakeVersion = '4.1.2'
     ext.cmakeArguments = ['-DANDROID_STL=c++_shared']
     ext.javaVersion = JavaVersion.VERSION_17

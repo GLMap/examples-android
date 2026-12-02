@@ -286,7 +286,7 @@ class SearchActivity : MapDemoActivity() {
                 SearchColorSpan(Color.rgb(0, 102, 204)),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             ) ?: "Unnamed"
-            val secondaryText = info?.secondaryText?.string
+            val secondaryText = info?.secondaryText?.asString()
             info?.close()
             view.findViewById<TextView>(android.R.id.text1).apply {
                 text = title
@@ -337,7 +337,7 @@ class POITapActivity : MapDemoActivity() {
                     title = "No POI here"
                 } else {
                     objectAtPoint.use { objectOnMap ->
-                        val name = objectOnMap.localizedName(renderer.localeSettings)?.use { it.string }
+                        val name = objectOnMap.localizedName(renderer.localeSettings)?.use { it.asString() }
                         val position = objectOnMap.point()
                         val point = MapGeoPoint(position)
                         val text = name?.takeIf(String::isNotBlank)

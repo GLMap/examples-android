@@ -205,7 +205,7 @@ private class ClusterStyle(private val styleCount: Int) : GLMapMarkerStyleCollec
     override fun fillData(marker: Any, nativeMarker: Long) {
         GLMapMarkerStyleCollection.setMarkerStyle(nativeMarker, 0)
         (marker as GLMapVectorObject).valueForKey("name")?.use { name ->
-            name.string?.let {
+            name.asString()?.let {
                 GLMapMarkerStyleCollection.setMarkerText(
                     nativeMarker,
                     it,
